@@ -1,10 +1,10 @@
 -- zLoader 1.1.0 standalone. One file: no loadstring, Marketplace asset or in-game module needed.
--- Returns the vLoader API (also stored in shared.vLoader). See README.md.
+-- Returns the zLoader API (also stored in shared.zLoader). See README.md.
 local realRequire = require
 local defs = {}
 
 -- ======================================================================
--- vLoader module: init
+-- zLoader module: init
 -- ======================================================================
 defs[""] = function(script, require)
 	local Loader = require(script.Core.Loader)
@@ -12,48 +12,48 @@ defs[""] = function(script, require)
 	local PropertyParser = require(script.Serialization.PropertyParser)
 	local TypeDecoder = require(script.Binary.TypeDecoder)
 	local VERSION = "1.1.0"
-	local vLoader = {}
-	function vLoader.load(data, options)
+	local zLoader = {}
+	function zLoader.load(data, options)
 		return Loader.load(data, options)
 	end
-	function vLoader.parse(data, options)
+	function zLoader.parse(data, options)
 		return Loader.parse(data, options)
 	end
-	function vLoader.validate(data, options)
+	function zLoader.validate(data, options)
 		return Loader.validate(data, options)
 	end
-	function vLoader.loadXML(xml, options)
+	function zLoader.loadXML(xml, options)
 		return Loader.load(xml, options, "xml")
 	end
-	function vLoader.loadBinary(binary, options)
+	function zLoader.loadBinary(binary, options)
 		return Loader.load(binary, options, "binary")
 	end
-	function vLoader.parseXML(xml, options)
+	function zLoader.parseXML(xml, options)
 		return Loader.parse(xml, options, "xml")
 	end
-	function vLoader.parseBinary(binary, options)
+	function zLoader.parseBinary(binary, options)
 		return Loader.parse(binary, options, "binary")
 	end
-	function vLoader.detectFormat(data)
+	function zLoader.detectFormat(data)
 		return Document.detect(data)
 	end
-	function vLoader.getVersion(): string
+	function zLoader.getVersion(): string
 		return VERSION
 	end
-	function vLoader.createRegistry()
+	function zLoader.createRegistry()
 		return PropertyParser.createRegistry()
 	end
-	function vLoader.createBinaryRegistry()
+	function zLoader.createBinaryRegistry()
 		return TypeDecoder.createRegistry()
 	end
-	vLoader.TypeRegistry = require(script.Properties.TypeRegistry)
-	vLoader.PropertyMap = require(script.Properties.PropertyMap)
-	vLoader.Diagnostics = require(script.Utilities.Diagnostics)
-	return vLoader
+	zLoader.TypeRegistry = require(script.Properties.TypeRegistry)
+	zLoader.PropertyMap = require(script.Properties.PropertyMap)
+	zLoader.Diagnostics = require(script.Utilities.Diagnostics)
+	return zLoader
 end
 
 -- ======================================================================
--- vLoader module: Binary/ChunkReader
+-- zLoader module: Binary/ChunkReader
 -- ======================================================================
 defs["Binary/ChunkReader"] = function(script, require)
 	local Reader = require(script.Parent.Reader)
@@ -271,7 +271,7 @@ defs["Binary/ChunkReader"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Binary/Compression
+-- zLoader module: Binary/Compression
 -- ======================================================================
 defs["Binary/Compression"] = function(script, require)
 	local Compression = {}
@@ -392,7 +392,7 @@ defs["Binary/Compression"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Binary/Document
+-- zLoader module: Binary/Document
 -- ======================================================================
 defs["Binary/Document"] = function(script, require)
 	local Reader = require(script.Parent.Reader)
@@ -645,7 +645,7 @@ defs["Binary/Document"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Binary/Parser
+-- zLoader module: Binary/Parser
 -- ======================================================================
 defs["Binary/Parser"] = function(script, require)
 	local Reader = require(script.Parent.Reader)
@@ -961,7 +961,7 @@ defs["Binary/Parser"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Binary/Reader
+-- zLoader module: Binary/Reader
 -- ======================================================================
 defs["Binary/Reader"] = function(script, require)
 	local Reader = {}
@@ -977,7 +977,7 @@ defs["Binary/Reader"] = function(script, require)
 		},
 		Reader
 	))
-	local ERROR_MARK = "__vLoaderBinaryError"
+	local ERROR_MARK = "__zLoaderBinaryError"
 	local ErrorMT = {}
 	ErrorMT.__index = ErrorMT
 	ErrorMT.__tostring = function(self)
@@ -1221,7 +1221,7 @@ defs["Binary/Reader"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Binary/TypeDecoder
+-- zLoader module: Binary/TypeDecoder
 -- ======================================================================
 defs["Binary/TypeDecoder"] = function(script, require)
 	local Reader = require(script.Parent.Reader)
@@ -1747,7 +1747,7 @@ defs["Binary/TypeDecoder"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Core/Context
+-- zLoader module: Core/Context
 -- ======================================================================
 defs["Core/Context"] = function(script, require)
 	local Diagnostics = require(script.Parent.Parent.Utilities.Diagnostics)
@@ -1760,12 +1760,12 @@ defs["Core/Context"] = function(script, require)
 	local function normalise(options)
 		options = options or {}
 		if type(options) ~= "table" then
-			error("[vLoader] options must be a table or nil", 3)
+			error("[zLoader] options must be a table or nil", 3)
 		end
 		local function check(key: string, expected: string)
 			local value = options[key]
 			if value ~= nil and type(value) ~= expected then
-				error(("[vLoader] option '%s' must be a %s, got %s"):format(key, expected, type(value)), 3)
+				error(("[zLoader] option '%s' must be a %s, got %s"):format(key, expected, type(value)), 3)
 			end
 		end
 		check("Debug", "boolean")
@@ -1832,7 +1832,7 @@ defs["Core/Context"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Core/Document
+-- zLoader module: Core/Document
 -- ======================================================================
 defs["Core/Document"] = function(script, require)
 	local XMLDocument = require(script.Parent.Parent.XML.Document)
@@ -1941,7 +1941,7 @@ defs["Core/Document"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Core/InstanceFactory
+-- zLoader module: Core/InstanceFactory
 -- ======================================================================
 defs["Core/InstanceFactory"] = function(script, require)
 	local PropertyParser = require(script.Parent.Parent.Serialization.PropertyParser)
@@ -2203,7 +2203,7 @@ defs["Core/InstanceFactory"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Core/Loader
+-- zLoader module: Core/Loader
 -- ======================================================================
 defs["Core/Loader"] = function(script, require)
 	local Context = require(script.Parent.Context)
@@ -2303,7 +2303,7 @@ defs["Core/Loader"] = function(script, require)
 		local ctx = Context.new(options)
 		local model, err = readModel(data, ctx, format)
 		if not model then
-			error("[vLoader] " .. tostring(err), 0)
+			error("[zLoader] " .. tostring(err), 0)
 		end
 		local roots = {}
 		local ok, failure = pcall(function()
@@ -2330,7 +2330,7 @@ defs["Core/Loader"] = function(script, require)
 		local ctx = Context.new(options)
 		local model, err = readModel(data, ctx, format)
 		if not model then
-			error("[vLoader] " .. tostring(err), 0)
+			error("[zLoader] " .. tostring(err), 0)
 		end
 		local items
 		if model.Format == "binary" then
@@ -2430,7 +2430,7 @@ defs["Core/Loader"] = function(script, require)
 				elseif
 					status == PropertyParser.Status.Ok
 					and type(value) == "table"
-					and rawget(value, "__vLoaderMarker") == "Reference"
+					and rawget(value, "__zLoaderMarker") == "Reference"
 				then
 					table.insert(refs, { Referent = value.Referent, Info = table.clone(info) })
 				end
@@ -2448,7 +2448,7 @@ defs["Core/Loader"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Core/PropertyAssigner
+-- zLoader module: Core/PropertyAssigner
 -- ======================================================================
 defs["Core/PropertyAssigner"] = function(script, require)
 	local PropertyMap = require(script.Parent.Parent.Properties.PropertyMap)
@@ -2596,7 +2596,7 @@ defs["Core/PropertyAssigner"] = function(script, require)
 			end
 			return
 		end
-		local marker = type(value) == "table" and rawget(value, "__vLoaderMarker") or nil
+		local marker = type(value) == "table" and rawget(value, "__zLoaderMarker") or nil
 		if marker == "Reference" then
 			ctx.References:defer(instance, realName, value.Referent, table.clone(info))
 			return
@@ -2644,7 +2644,7 @@ defs["Core/PropertyAssigner"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Core/ReferenceResolver
+-- zLoader module: Core/ReferenceResolver
 -- ======================================================================
 defs["Core/ReferenceResolver"] = function(script, require)
 	local ReferenceResolver = {}
@@ -2719,7 +2719,7 @@ defs["Core/ReferenceResolver"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/PropertyMap
+-- zLoader module: Properties/PropertyMap
 -- ======================================================================
 defs["Properties/PropertyMap"] = function(script, require)
 	local PropertyMap = {}
@@ -2815,7 +2815,7 @@ defs["Properties/PropertyMap"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/CFrame
+-- zLoader module: Properties/TypeHandlers/CFrame
 -- ======================================================================
 defs["Properties/TypeHandlers/CFrame"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -2845,7 +2845,7 @@ defs["Properties/TypeHandlers/CFrame"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/Color
+-- zLoader module: Properties/TypeHandlers/Color
 -- ======================================================================
 defs["Properties/TypeHandlers/Color"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -2910,7 +2910,7 @@ defs["Properties/TypeHandlers/Color"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/Geometry
+-- zLoader module: Properties/TypeHandlers/Geometry
 -- ======================================================================
 defs["Properties/TypeHandlers/Geometry"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -2946,7 +2946,7 @@ defs["Properties/TypeHandlers/Geometry"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/Miscellaneous
+-- zLoader module: Properties/TypeHandlers/Miscellaneous
 -- ======================================================================
 defs["Properties/TypeHandlers/Miscellaneous"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -2997,7 +2997,7 @@ defs["Properties/TypeHandlers/Miscellaneous"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/Primitive
+-- zLoader module: Properties/TypeHandlers/Primitive
 -- ======================================================================
 defs["Properties/TypeHandlers/Primitive"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -3080,7 +3080,7 @@ defs["Properties/TypeHandlers/Primitive"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/Sequence
+-- zLoader module: Properties/TypeHandlers/Sequence
 -- ======================================================================
 defs["Properties/TypeHandlers/Sequence"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -3173,7 +3173,7 @@ defs["Properties/TypeHandlers/Sequence"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeHandlers/Vector
+-- zLoader module: Properties/TypeHandlers/Vector
 -- ======================================================================
 defs["Properties/TypeHandlers/Vector"] = function(script, require)
 	local Node = require(script.Parent.Parent.Parent.XML.Node)
@@ -3295,21 +3295,21 @@ defs["Properties/TypeHandlers/Vector"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Properties/TypeRegistry
+-- zLoader module: Properties/TypeRegistry
 -- ======================================================================
 defs["Properties/TypeRegistry"] = function(script, require)
 	local TypeRegistry = {}
 	TypeRegistry.__index = TypeRegistry
-	TypeRegistry.NoValue = table.freeze({ __vLoaderMarker = "NoValue" })
+	TypeRegistry.NoValue = table.freeze({ __zLoaderMarker = "NoValue" })
 	function TypeRegistry.deferred(resolve)
-		return { __vLoaderMarker = "Deferred", Resolve = resolve }
+		return { __zLoaderMarker = "Deferred", Resolve = resolve }
 	end
 	function TypeRegistry.reference(referent: string)
-		return { __vLoaderMarker = "Reference", Referent = referent }
+		return { __zLoaderMarker = "Reference", Referent = referent }
 	end
 	function TypeRegistry.markerOf(value): string?
 		if type(value) == "table" then
-			return rawget(value, "__vLoaderMarker")
+			return rawget(value, "__zLoaderMarker")
 		end
 		return nil
 	end
@@ -3348,7 +3348,7 @@ defs["Properties/TypeRegistry"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/Base64
+-- zLoader module: Serialization/Base64
 -- ======================================================================
 defs["Serialization/Base64"] = function(script, require)
 	local Base64 = {}
@@ -3411,7 +3411,7 @@ defs["Serialization/Base64"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/BinaryString
+-- zLoader module: Serialization/BinaryString
 -- ======================================================================
 defs["Serialization/BinaryString"] = function(script, require)
 	local Base64 = require(script.Parent.Base64)
@@ -3428,7 +3428,7 @@ defs["Serialization/BinaryString"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/ContentParser
+-- zLoader module: Serialization/ContentParser
 -- ======================================================================
 defs["Serialization/ContentParser"] = function(script, require)
 	local Node = require(script.Parent.Parent.XML.Node)
@@ -3480,7 +3480,7 @@ defs["Serialization/ContentParser"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/EnumParser
+-- zLoader module: Serialization/EnumParser
 -- ======================================================================
 defs["Serialization/EnumParser"] = function(script, require)
 	local EnumParser = {}
@@ -3542,7 +3542,7 @@ defs["Serialization/EnumParser"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/PropertyParser
+-- zLoader module: Serialization/PropertyParser
 -- ======================================================================
 defs["Serialization/PropertyParser"] = function(script, require)
 	local TypeRegistry = require(script.Parent.Parent.Properties.TypeRegistry)
@@ -3598,7 +3598,7 @@ defs["Serialization/PropertyParser"] = function(script, require)
 		if value == TypeRegistry.NoValue then
 			return PropertyParser.Status.NoValue, nil
 		end
-		if type(value) == "table" and rawget(value, "__vLoaderMarker") == "SharedString" then
+		if type(value) == "table" and rawget(value, "__zLoaderMarker") == "SharedString" then
 			local resolved, err = SharedStrings.resolve(ctx, value.Key)
 			if resolved == nil then
 				return PropertyParser.Status.Invalid, err
@@ -3629,7 +3629,7 @@ defs["Serialization/PropertyParser"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/SharedStrings
+-- zLoader module: Serialization/SharedStrings
 -- ======================================================================
 defs["Serialization/SharedStrings"] = function(script, require)
 	local Base64 = require(script.Parent.Base64)
@@ -3691,7 +3691,7 @@ defs["Serialization/SharedStrings"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Serialization/Values
+-- zLoader module: Serialization/Values
 -- ======================================================================
 defs["Serialization/Values"] = function(script, require)
 	local TypeRegistry = require(script.Parent.Parent.Properties.TypeRegistry)
@@ -3719,10 +3719,10 @@ defs["Serialization/Values"] = function(script, require)
 		return TypeRegistry.reference(referent)
 	end
 	function Values.content(descriptor)
-		return { __vLoaderMarker = "Content", Descriptor = descriptor }
+		return { __zLoaderMarker = "Content", Descriptor = descriptor }
 	end
 	function Values.sharedString(key: string)
-		return { __vLoaderMarker = "SharedString", Key = key }
+		return { __zLoaderMarker = "SharedString", Key = key }
 	end
 	function Values.brickColor(number: number)
 		local ok, color = pcall(BrickColor.new, number)
@@ -3914,7 +3914,7 @@ defs["Serialization/Values"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Utilities/Diagnostics
+-- zLoader module: Utilities/Diagnostics
 -- ======================================================================
 defs["Utilities/Diagnostics"] = function(script, require)
 	local Diagnostics = {}
@@ -3982,20 +3982,20 @@ defs["Utilities/Diagnostics"] = function(script, require)
 	end
 	function Diagnostics:log(...)
 		if self.Debug then
-			print("[vLoader]", ...)
+			print("[zLoader]", ...)
 		end
 	end
 	function Diagnostics:increment(statistic: string, amount: number?)
 		self.Statistics[statistic] = (self.Statistics[statistic] or 0) + (amount or 1)
 	end
 	function Diagnostics:abort(entry)
-		error("[vLoader] strict mode aborted loading: " .. Diagnostics.format(entry), 0)
+		error("[zLoader] strict mode aborted loading: " .. Diagnostics.format(entry), 0)
 	end
 	function Diagnostics:warn(info, category: string, message: string)
 		local entry = build(info, category, message)
 		table.insert(self.Warnings, entry)
 		if self.Debug then
-			warn("[vLoader] " .. Diagnostics.format(entry))
+			warn("[zLoader] " .. Diagnostics.format(entry))
 		end
 		return entry
 	end
@@ -4003,7 +4003,7 @@ defs["Utilities/Diagnostics"] = function(script, require)
 		local entry = build(info, category, message)
 		table.insert(self.Errors, entry)
 		if self.Debug then
-			warn("[vLoader] " .. Diagnostics.format(entry))
+			warn("[zLoader] " .. Diagnostics.format(entry))
 		end
 		if self.Strict then
 			self:abort(entry)
@@ -4026,7 +4026,7 @@ defs["Utilities/Diagnostics"] = function(script, require)
 		table.insert(self.UnsupportedTypes, entry)
 		self:increment("PropertiesSkipped")
 		if self.Debug then
-			warn("[vLoader] " .. Diagnostics.format(entry))
+			warn("[zLoader] " .. Diagnostics.format(entry))
 		end
 		if self.Strict then
 			self:abort(entry)
@@ -4047,7 +4047,7 @@ defs["Utilities/Diagnostics"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Utilities/Fields
+-- zLoader module: Utilities/Fields
 -- ======================================================================
 defs["Utilities/Fields"] = function(script, require)
 	local Node = require(script.Parent.Parent.XML.Node)
@@ -4117,7 +4117,7 @@ defs["Utilities/Fields"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: Utilities/Limits
+-- zLoader module: Utilities/Limits
 -- ======================================================================
 defs["Utilities/Limits"] = function(script, require)
 	local Limits = {}
@@ -4147,15 +4147,15 @@ defs["Utilities/Limits"] = function(script, require)
 			return resolved
 		end
 		if type(overrides) ~= "table" then
-			error("[vLoader] option 'Limits' must be a table, got " .. type(overrides), 0)
+			error("[zLoader] option 'Limits' must be a table, got " .. type(overrides), 0)
 		end
 		for key, value in pairs(overrides) do
 			if Limits.Defaults[key] == nil then
-				error(("[vLoader] unknown limit '%s' in option 'Limits'"):format(tostring(key)), 0)
+				error(("[zLoader] unknown limit '%s' in option 'Limits'"):format(tostring(key)), 0)
 			end
 			if type(value) ~= "number" or value ~= value or value <= 0 then
 				error(
-					("[vLoader] limit '%s' must be a positive number, got %s"):format(tostring(key), tostring(value)),
+					("[zLoader] limit '%s' must be a positive number, got %s"):format(tostring(key), tostring(value)),
 					0
 				)
 			end
@@ -4167,7 +4167,7 @@ defs["Utilities/Limits"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: XML/Document
+-- zLoader module: XML/Document
 -- ======================================================================
 defs["XML/Document"] = function(script, require)
 	local Parser = require(script.Parent.Parser)
@@ -4255,7 +4255,7 @@ defs["XML/Document"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: XML/Entities
+-- zLoader module: XML/Entities
 -- ======================================================================
 defs["XML/Entities"] = function(script, require)
 	local Entities = {}
@@ -4336,7 +4336,7 @@ defs["XML/Entities"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: XML/Node
+-- zLoader module: XML/Node
 -- ======================================================================
 defs["XML/Node"] = function(script, require)
 	type Node = {
@@ -4410,7 +4410,7 @@ defs["XML/Node"] = function(script, require)
 end
 
 -- ======================================================================
--- vLoader module: XML/Parser
+-- zLoader module: XML/Parser
 -- ======================================================================
 defs["XML/Parser"] = function(script, require)
 	local Entities = require(script.Parent.Entities)
@@ -11133,7 +11133,7 @@ local function newNode(name, parent)
 	end
 	return n
 end
-local root = newNode("vLoader", nil)
+local root = newNode("zLoader", nil)
 for path, fn in pairs(defs) do
 	local node = root
 	if path ~= "" then
@@ -11153,7 +11153,7 @@ shimRequire = function(target)
 		end
 		local fn = rawget(target, "_fn")
 		if not fn then
-			error("[vLoader bundle] '" .. tostring(target.Name) .. "' is not a module", 2)
+			error("[zLoader bundle] '" .. tostring(target.Name) .. "' is not a module", 2)
 		end
 		local value = fn(target, shimRequire)
 		cache[target] = { value = value }
@@ -11163,10 +11163,10 @@ shimRequire = function(target)
 end
 
 -- ======================================================================
--- Runtime: vLoader.require / run / import (src/runtime.lua)
+-- Runtime: zLoader.require / run / import (src/runtime.lua)
 -- ======================================================================
 --[[
-	runtime.lua: the layer that makes vLoader usable without Marketplace assets,
+	runtime.lua: the layer that makes zLoader usable without Marketplace assets,
 	modules in the game, or LoadStringEnabled.
 
 	Roblox cannot set Script.Source at runtime, so scripts inside a loaded model
@@ -11174,18 +11174,18 @@ end
 	compiles that text itself and runs it, either with native loadstring (if the
 	game happens to have it) or with the embedded Lua VM.
 
-	Added to the vLoader API:
-	  vLoader.require(instance)        require() replacement for loaded modules
-	  vLoader.run(instance)            runs every server Script under `instance`
-	  vLoader.loadstring(source, env)  compile source (native or embedded VM)
-	  vLoader.import(url, options?)    download a model and load it; the one-call replacement
+	Added to the zLoader API:
+	  zLoader.require(instance)        require() replacement for loaded modules
+	  zLoader.run(instance)            runs every server Script under `instance`
+	  zLoader.loadstring(source, env)  compile source (native or embedded VM)
+	  zLoader.import(url, options?)    download a model and load it; the one-call replacement
 	                                   for require(<marketplace asset id>)
 	  load / loadXML / loadBinary      accept an extra option:  Run = true
 ]]
 
 -- The build script puts this file after the bundled modules, so `shimRequire`,
 -- `root` and `realRequire` already exist here.
-local vLoader = shimRequire(root)
+local zLoader = shimRequire(root)
 
 ----------------------------------------------------------------------
 -- State
@@ -11266,7 +11266,7 @@ virtualRequire = function(target)
 	return value
 end
 
--- vLoader calls this for every Script/LocalScript/ModuleScript in the model.
+-- zLoader calls this for every Script/LocalScript/ModuleScript in the model.
 local function scriptBuilder(spec)
 	local instance = Instance.new(spec.type)
 	sourceOf[instance] = spec.source
@@ -11282,7 +11282,7 @@ end
 -- Public API
 ----------------------------------------------------------------------
 
-function vLoader.run(container: Instance)
+function zLoader.run(container: Instance)
 	local targets = {}
 	if container:IsA("Script") then
 		table.insert(targets, container)
@@ -11303,15 +11303,15 @@ function vLoader.run(container: Instance)
 			if fn then
 				task.spawn(fn)
 			else
-				warn("[vLoader] " .. target:GetFullName() .. ": " .. tostring(err))
+				warn("[zLoader] " .. target:GetFullName() .. ": " .. tostring(err))
 			end
 		end
 	end
 end
 
 for _, name in ipairs({ "load", "loadXML", "loadBinary" }) do
-	local original = vLoader[name]
-	vLoader[name] = function(data, options)
+	local original = zLoader[name]
+	zLoader[name] = function(data, options)
 		options = options and table.clone(options) or {}
 		local autoRun = options.Run == true
 		options.Run = nil
@@ -11320,7 +11320,7 @@ for _, name in ipairs({ "load", "loadXML", "loadBinary" }) do
 		local instances, report = original(data, options)
 		if autoRun and instances then
 			for _, instance in ipairs(instances) do
-				vLoader.run(instance)
+				zLoader.run(instance)
 			end
 		end
 		return instances, report
@@ -11330,15 +11330,15 @@ end
 -- Downloads a model from `url` and loads it. For a model whose first item is a
 -- ModuleScript this returns what that module returns (so it can replace
 -- require(<asset id>) directly); for any other model it returns the instances.
-function vLoader.import(url: string, options)
+function zLoader.import(url: string, options)
 	local ok, data = pcall(function()
 		return game:GetService("HttpService"):GetAsync(url)
 	end)
 	if not ok then
-		error("[vLoader] could not download " .. url .. ": " .. tostring(data), 2)
+		error("[zLoader] could not download " .. url .. ": " .. tostring(data), 2)
 	end
 
-	local instances = vLoader.load(data, options)
+	local instances = zLoader.load(data, options)
 	local first = instances and instances[1]
 	if first and first:IsA("ModuleScript") then
 		return virtualRequire(first)
@@ -11346,10 +11346,10 @@ function vLoader.import(url: string, options)
 	return instances
 end
 
-vLoader.require = virtualRequire
-vLoader.loadstring = function(source: string, env)
-	return compile(source, env or makeEnv(nil), "=vLoader")
+zLoader.require = virtualRequire
+zLoader.loadstring = function(source: string, env)
+	return compile(source, env or makeEnv(nil), "=zLoader")
 end
 
-shared.vLoader = vLoader
-return vLoader
+shared.zLoader = zLoader
+return zLoader
