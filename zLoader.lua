@@ -1,4 +1,4 @@
--- vLoader 1.1.0 standalone. One file: no loadstring, Marketplace asset or in-game module needed.
+-- zLoader 1.1.0 standalone. One file: no loadstring, Marketplace asset or in-game module needed.
 -- Returns the vLoader API (also stored in shared.vLoader). See README.md.
 local realRequire = require
 local defs = {}
